@@ -1,6 +1,5 @@
-﻿using System.Security.AccessControl;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
+﻿using Assignment_OOP_3.Cinema;
+using CinemaClass = Assignment_OOP_3.Cinema.Cinema;
 namespace Assignment_OOP_3
 {
     internal class Program
@@ -53,6 +52,46 @@ namespace Assignment_OOP_3
             // d) Can you create an object from a sealed class using new? Why or why not?
             // Yes,You can create an object from a sealed class using the new keyword
             // Because a sealed class is a fully defined, concrete class, it contains a constructor and is completely ready to be used. In fact, many standard library classes you use every day in C# are sealed.
+
+            #endregion
+
+
+            #region Part02
+
+            Cinema.Cinema cinema = new Cinema.Cinema("Cinema");
+
+            cinema.OpenCinema();
+
+            StandardTicket t1 = new StandardTicket("Inception" , 120m , "A-5");
+            VIPTicket t2 = new VIPTicket("Avengers" , 200m , true);
+            IMAXTicket t3 = new IMAXTicket("Dune" , 180m , false);
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+
+            Console.WriteLine();
+
+            Console.WriteLine("========== Statistics ==========");
+            Console.WriteLine($"Total Tickets Created: {Ticket.GetTotalTickets()}");
+            Console.WriteLine();
+            Console.WriteLine($"Booking Reference 1: {BookingUtility.GenerateBookingReference()}");
+            Console.WriteLine($"Booking Reference 2: {BookingUtility.GenerateBookingReference()}");
+            Console.WriteLine();
+
+            int ticketsCount = 5;
+            double ticketPrice = 100;
+            double discountedPrice = BookingUtility.CalcGroupDiscount(ticketsCount, ticketPrice);
+            Console.WriteLine($"Group Discount ({ticketsCount} x {ticketPrice} EGP): {discountedPrice} EGP (10% off)");
+
+            Console.WriteLine();
+
+            cinema.CloseCinema();
+
+
+
 
             #endregion
         }
