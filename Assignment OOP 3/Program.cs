@@ -1,4 +1,7 @@
-﻿namespace Assignment_OOP_3
+﻿using System.Security.AccessControl;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace Assignment_OOP_3
 {
     internal class Program
     {
@@ -28,6 +31,28 @@
 
 
 
+
+            #endregion
+
+            #region Part01 Question 2
+
+            // a) A parent class has a protected field. Can a child class in a different assembly access it? What about through an object instance from outside?
+            // Can a child class in a different assembly access it?
+            // Yes.The protected access modifier allows access within its own class and by any derived(child) class
+            // Can it be accessed through an object instance from outside?
+            // No.You cannot access a protected member using an object instance dot-operator from outside the class.
+
+            // b) What is the difference between protected internal and private protected?
+            // private protected: Accessible only by derived(child) classes that are also in the same assembly.
+            // protected internal : Accessible by any code in the same assembly OR by any derived(child) class in another assembly.
+
+            // c) What does the sealed keyword do when applied to a class? What about when applied to a method?
+            // When applied to a Class: It prevents the class from being inherited. It acts as the absolute end of the inheritance hierarchy.
+            // When applied to a Method: It prevents derived classes from further overriding that specific method. It can only be applied to methods that are already using the override keyword(sealed override).
+
+            // d) Can you create an object from a sealed class using new? Why or why not?
+            // Yes,You can create an object from a sealed class using the new keyword
+            // Because a sealed class is a fully defined, concrete class, it contains a constructor and is completely ready to be used. In fact, many standard library classes you use every day in C# are sealed.
 
             #endregion
         }
